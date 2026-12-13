@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Model Works | Smart City Ethics Simulator — Group Null &amp; Void</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">IS 201</span>
+        <div>
+          <div class="brand-title">Smart City Ethics Simulator</div>
+          <div class="brand-sub">Group Null &amp; Void · Scenario 05: Smart City Surveillance</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="">Page 1 · Home</a>
+<a href="simulator.html" class="">Page 2 · Simulator</a>
+<a href="model.html" class="active">Page 3 · How the Model Works</a>
+<a href="references.html" class="">Page 4 · References & Contributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hypothetical-banner">
+    HYPOTHETICAL PLACEHOLDER MODEL — Illustrates ethical trade-offs in AI surveillance. Does not predict real-world outcomes.
+  </div>
+
+  <main class="container">
+    
+<section class="card">
+  <span class="section-label">Transparency &amp; Justification</span>
+  <h2>How the Smart City Surveillance Model Works</h2>
+  <p style="margin-bottom:0.75rem;">
+    Every indicator starts at a neutral baseline score (45–75) and updates deterministically through explicit <strong>IF–THEN–BECAUSE</strong> rules defined in <code>js/model-data.js</code>. No black-box or AI-generated scores are used.
+  </p>
+  <p style="font-size:0.88rem; color:var(--text-muted);">
+    <strong>Weight Calibration Note:</strong> Single-variable impacts are tiered by ethical severity (minor impact: ±3 to ±8; moderate impact: ±10 to ±15; severe rights or sustainability impact: ±16 to ±28) and clamped between 0 and 100.
+  </p>
+</section>
+
+<section class="card">
+  <span class="section-label">Step 1 · Base Decision Rules</span>
+  <h2>Individual Decision Variables &amp; Weights (6 Variables)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Decision Variable</th>
+          <th>Option</th>
+          <th>Indicator Shifts</th>
+          <th>Evidence &amp; Ethical Reasoning (Placeholder)</th>
+        </tr>
+      </thead>
+      <tbody id="rules-table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <span class="section-label">Step 2 · Conditional Pairwise Rules</span>
+  <h2>Variable Interactions (4 Unique Pairs)</h2>
+  <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.85rem;">
+    Certain policy combinations compound ethical risks or strengthen safeguards beyond their individual effects:
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Interacting Pair</th>
+          <th>Additional Shift</th>
+          <th>IS 201 Course Concepts</th>
+          <th>Justification &amp; Rule-Specific Assumption</th>
+        </tr>
+      </thead>
+      <tbody id="interactions-table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <span class="section-label">Step 3 · Scope &amp; Boundaries</span>
+  <h2>Model-Wide Assumptions &amp; Limitations</h2>
+  <ul id="assumptions-list" style="padding-left:1.2rem; display:grid; gap:0.55rem;"></ul>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    Smart City Ethics Simulator · Built by <strong>Group Null &amp; Void</strong> for IS 201: Computer Ethics Final Project (AY 2026–2027)
+  </footer>
+
+  <script src="js/model-data.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator | Smart City Ethics Simulator — Group Null &amp; Void</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">IS 201</span>
+        <div>
+          <div class="brand-title">Smart City Ethics Simulator</div>
+          <div class="brand-sub">Group Null &amp; Void · Scenario 05: Smart City Surveillance</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="">Page 1 · Home</a>
+<a href="simulator.html" class="active">Page 2 · Simulator</a>
+<a href="model.html" class="">Page 3 · How the Model Works</a>
+<a href="references.html" class="">Page 4 · References & Contributions</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hypothetical-banner">
+    HYPOTHETICAL PLACEHOLDER MODEL — Illustrates ethical trade-offs in AI surveillance. Does not predict real-world outcomes.
+  </div>
+
+  <main class="container">
+    
+<div class="sim-layout">
+  <!-- LEFT COLUMN: 6 DECISION VARIABLES -->
+  <section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+      <div>
+        <span class="section-label">Policy Controls (6 Variables)</span>
+        <h2 style="margin:0;">Smart City Decisions</h2>
+      </div>
+      <button type="button" id="reset-sim-btn" class="btn btn-outline" style="padding:0.35rem 0.7rem; font-size:0.8rem;">Reset</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.5rem;">
+      Toggle policy options below to observe how the toy-car city and ethical indicators react in real time.
+    </p>
+    <div id="decision-controls"></div>
+  </section>
+
+  <!-- RIGHT COLUMN: DYNAMIC TOY-CITY ILLUSTRATION + CONSEQUENCE DASHBOARD -->
+  <div>
+    <section class="card city-stage-card">
+      <div class="city-header">
+        <div>
+          <span class="section-label" style="margin:0;">Live Visual State</span>
+          <strong style="font-size:0.98rem;">Toy-Car Smart City Surveillance Map</strong>
+        </div>
+        <span id="city-mode-badge" class="mode-badge">Rights-Balanced Smart City</span>
+      </div>
+
+      <div class="city-svg-wrap">
+        <!-- Layered Pastel Toy-Car City SVG (inspired by toy road playmats) -->
+        <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive toy-car city showing surveillance cameras and power state">
+          <!-- BASE LAYER: Pastel City Ground, Pond, Winding Toy Roads, Houses, Trees & Toy Cars -->
+          <g id="city-base">
+            <rect width="800" height="370" fill="#eef2f5" />
+            <!-- Soft Green Parks & Pond -->
+            <ellipse cx="140" cy="275" rx="75" ry="42" fill="#d1fae5" />
+            <ellipse cx="145" cy="278" rx="44" ry="24" fill="#a5f3fc" />
+            <polygon points="140,268 148,278 132,278" fill="#ffffff" />
+            <ellipse cx="660" cy="85" rx="85" ry="45" fill="#d1fae5" />
+
+            <!-- Winding Toy-Mat Roads -->
+            <path d="M -20 95 Q 160 95 230 175 T 490 245 T 820 190" fill="none" stroke="#cbd5e1" stroke-width="46" stroke-linecap="round" />
+            <path d="M -20 95 Q 160 95 230 175 T 490 245 T 820 190" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="12 10" />
+
+            <path d="M 320 -20 Q 340 120 270 220 T 290 390" fill="none" stroke="#cbd5e1" stroke-width="40" stroke-linecap="round" />
+            <path d="M 320 -20 Q 340 120 270 220 T 290 390" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="12 10" />
+
+            <path d="M 550 -20 Q 530 110 610 210 T 580 390" fill="none" stroke="#cbd5e1" stroke-width="38" stroke-linecap="round" />
+            <path d="M 550 -20 Q 530 110 610 210 T 580 390" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="12 10" />
+
+            <!-- Pastel Toy Buildings -->
+            <!-- Building 1 (Transit Hub - Top Left) -->
+            <g transform="translate(85, 25)">
+              <rect x="0" y="14" width="74" height="44" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1.5" />
+              <polygon points="-4,14 37,0 78,14" fill="#f59e0b" />
+              <rect x="12" y="24" width="14" height="14" rx="2" fill="#ffffff" />
+              <rect x="48" y="24" width="14" height="14" rx="2" fill="#ffffff" />
+              <text x="37" y="51" font-size="8" font-weight="bold" text-anchor="middle" fill="#78350f">TRANSIT HUB</text>
+            </g>
+
+            <!-- Building 2 (Mid-Center Civic Hall) -->
+            <g transform="translate(390, 95)">
+              <rect x="0" y="14" width="76" height="52" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+              <polygon points="-4,14 38,0 80,14" fill="#fb923c" />
+              <rect x="14" y="25" width="14" height="16" rx="2" fill="#ffffff" />
+              <rect x="48" y="25" width="14" height="16" rx="2" fill="#ffffff" />
+              <text x="38" y="58" font-size="8" font-weight="bold" text-anchor="middle" fill="#7c2d12">CITY HALL</text>
+            </g>
+
+            <!-- Building 3 (Right Residential Block) -->
+            <g transform="translate(665, 235)">
+              <rect x="0" y="12" width="72" height="56" rx="6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" />
+              <polygon points="-4,12 36,0 76,12" fill="#f472b6" />
+              <rect x="12" y="22" width="13" height="14" rx="2" fill="#ffffff" />
+              <rect x="46" y="22" width="13" height="14" rx="2" fill="#ffffff" />
+              <text x="36" y="60" font-size="8" font-weight="bold" text-anchor="middle" fill="#831843">BARANGAY</text>
+            </g>
+
+            <!-- Cute Trees -->
+            <g fill="#34d399">
+              <circle cx="52" cy="185" r="14" /><circle cx="215" cy="70" r="13" />
+              <circle cx="465" cy="315" r="15" /><circle cx="745" cy="135" r="14" />
+            </g>
+
+            <!-- Everyday Toy Cars -->
+            <!-- Yellow Taxi -->
+            <g transform="translate(155, 112) rotate(18)">
+              <rect x="0" y="0" width="32" height="16" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" />
+              <rect x="7" y="3" width="16" height="10" rx="2" fill="#fef9c3" />
+            </g>
+            <!-- Teal Sedan -->
+            <g transform="translate(435, 222) rotate(12)">
+              <rect x="0" y="0" width="34" height="16" rx="5" fill="#2dd4bf" stroke="#0d9488" stroke-width="1.5" />
+              <rect x="8" y="3" width="16" height="10" rx="2" fill="#ccfbf1" />
+            </g>
+            <!-- Coral Bus -->
+            <g transform="translate(650, 185) rotate(-10)">
+              <rect x="0" y="0" width="42" height="18" rx="5" fill="#fb7185" stroke="#e11d48" stroke-width="1.5" />
+              <rect x="6" y="3" width="28" height="12" rx="2" fill="#ffe4e6" />
+            </g>
+
+            <!-- Base CCTV at Transit Hub (Always present) -->
+            <g transform="translate(168, 52)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-6" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="10" cy="-1.5" r="2.5" fill="#38bdf8" />
+            </g>
+          </g>
+
+          <!-- LAYER 1A: MODERATE COVERAGE CAMERAS -->
+          <g id="layer-cameras-mid" class="svg-layer hidden-layer">
+            <g transform="translate(345, 155)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-6" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="10" cy="-1.5" r="2.5" fill="#38bdf8" />
+            </g>
+            <g transform="translate(535, 195)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-10" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="-10" cy="-1.5" r="2.5" fill="#38bdf8" />
+            </g>
+          </g>
+
+          <!-- LAYER 1B: EVERYWHERE / ALLEY CAMERAS -->
+          <g id="layer-cameras-high" class="svg-layer hidden-layer">
+            <g transform="translate(230, 295)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-6" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="10" cy="-1.5" r="2.5" fill="#ef4444" />
+            </g>
+            <g transform="translate(645, 285)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-10" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="-10" cy="-1.5" r="2.5" fill="#ef4444" />
+            </g>
+            <g transform="translate(495, 55)">
+              <line x1="0" y1="0" x2="0" y2="26" stroke="#475569" stroke-width="3" />
+              <rect x="-6" y="-6" width="16" height="9" rx="2" fill="#1e293b" />
+              <circle cx="10" cy="-1.5" r="2.5" fill="#ef4444" />
+            </g>
+          </g>
+
+          <!-- LAYER 2: FACIAL RECOGNITION SCANNING CONES -->
+          <g id="layer-scan-cones" class="svg-layer hidden-layer">
+            <polygon points="178,51 245,125 145,145" fill="rgba(59, 130, 246, 0.24)" />
+            <polygon points="355,154 435,235 320,255" fill="rgba(59, 130, 246, 0.24)" />
+            <polygon points="525,194 455,275 565,285" fill="rgba(59, 130, 246, 0.24)" />
+          </g>
+
+          <!-- LAYER 2B: LIVE BIOMETRIC TRACKING TARGET BOXES -->
+          <g id="layer-live-alerts" class="svg-layer hidden-layer">
+            <polygon points="240,294 315,355 200,360" fill="rgba(239, 68, 68, 0.26)" />
+            <polygon points="635,284 565,350 675,355" fill="rgba(239, 68, 68, 0.26)" />
+            <rect x="148" y="106" width="44" height="28" rx="4" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2" />
+            <rect x="430" y="216" width="44" height="28" rx="4" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2" />
+          </g>
+
+          <!-- LAYER 3: TOY POLICE CRUISERS (Spawn when oversight != full human review) -->
+          <g id="layer-police-cars" class="svg-layer hidden-layer">
+            <g transform="translate(275, 195) rotate(-65)">
+              <rect x="0" y="0" width="34" height="16" rx="5" fill="#1e3a8a" stroke="#172554" stroke-width="1.5" />
+              <rect x="10" y="2" width="12" height="12" fill="#ffffff" />
+              <rect x="14" y="4" width="4" height="8" fill="#ef4444" />
+            </g>
+            <g transform="translate(568, 125) rotate(78)">
+              <rect x="0" y="0" width="34" height="16" rx="5" fill="#1e3a8a" stroke="#172554" stroke-width="1.5" />
+              <rect x="10" y="2" width="12" height="12" fill="#ffffff" />
+              <rect x="14" y="4" width="4" height="8" fill="#3b82f6" />
+            </g>
+          </g>
+
+          <!-- LAYER 4: CENTRAL DATA TOWER & VENDOR LINKS -->
+          <g id="layer-data-tower" class="svg-layer hidden-layer">
+            <line x1="178" y1="51" x2="625" y2="55" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 4" />
+            <line x1="355" y1="154" x2="625" y2="55" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 4" />
+            <g transform="translate(610, 22)">
+              <rect x="0" y="0" width="34" height="58" rx="4" fill="#4c1d95" stroke="#7c3aed" stroke-width="1.5" />
+              <line x1="6" y1="12" x2="28" y2="12" stroke="#c4b5fd" stroke-width="2" />
+              <line x1="6" y1="22" x2="28" y2="22" stroke="#c4b5fd" stroke-width="2" />
+              <line x1="6" y1="32" x2="28" y2="32" stroke="#c4b5fd" stroke-width="2" />
+              <text x="17" y="50" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#ede9fe">CLOUD</text>
+            </g>
+          </g>
+
+          <!-- LAYER 5A: SOLAR PANELS (Clean Power) -->
+          <g id="layer-solar-panels" class="svg-layer">
+            <rect x="98" y="16" width="22" height="10" rx="2" fill="#0284c7" stroke="#e0f2fe" stroke-width="1" />
+            <rect x="404" y="16" width="22" height="10" rx="2" fill="#0284c7" stroke="#e0f2fe" stroke-width="1" />
+          </g>
+
+          <!-- LAYER 5B: STANDARD GRID CARBON/HEAT CLOUDS -->
+          <g id="layer-grid-smog" class="svg-layer hidden-layer">
+            <g fill="rgba(100, 116, 139, 0.35)">
+              <circle cx="660" cy="24" r="14" />
+              <circle cx="676" cy="20" r="16" />
+              <circle cx="692" cy="26" r="12" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CONSEQUENCE DASHBOARD (5 INDICATORS, 0–100) -->
+    <section class="card">
+      <span class="section-label">Consequence Dashboard (5 Distinct Indicators, 0–100)</span>
+      <h2>Ethical &amp; Societal Impact Scores</h2>
+      <div id="consequence-bars"></div>
+    </section>
+
+    <!-- ETHICAL EXPLANATIONS & TRADE-OFFS -->
+    <section class="card">
+      <span class="section-label">Dynamic Ethical Analysis</span>
+      <h2>Why the Scores Changed</h2>
+      <div class="explanation-grid">
+        <div class="exp-box">
+          <h4>Who Gains</h4>
+          <div id="exp-gains"></div>
+        </div>
+        <div class="exp-box">
+          <h4>Who Loses</h4>
+          <div id="exp-loses"></div>
+        </div>
+        <div class="exp-box">
+          <h4>Core Value Trade-Off</h4>
+          <div id="exp-tradeoff"></div>
+        </div>
+        <div class="exp-box">
+          <h4>Active Variable Interactions</h4>
+          <div id="exp-interactions"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    Smart City Ethics Simulator · Built by <strong>Group Null &amp; Void</strong> for IS 201: Computer Ethics Final Project (AY 2026–2027)
+  </footer>
+
+  <script src="js/model-data.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
