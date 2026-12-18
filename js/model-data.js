@@ -300,13 +300,18 @@ const MODEL_DATA = {
       tool: "Generative AI Assistant (Gemini)",
       tasks: "Generated initial HTML/CSS/JS boilerplate structure, placeholder rule engine, and interactive SVG toy-city layout.",
       verification: "All code, rule logic, and ethical justifications were reviewed, edited, and verified by Group Null & Void against IS 201 course readings."
+    },
+    {
+      tool: "Amazon Q Developer",
+      tasks: "Assisted in developing and refining project features, including UI components, simulator logic, and code structure improvements.",
+      verification: "All AI-generated code was read, understood, and manually reviewed by the group members before being committed to the shared repository."
     }
   ],
 
   contributions: [
-    { member: "Member 1 (Full Name)", role: "Lead Developer & Interactive SVG Toy-City UI", tasks: "Built 4-page HTML/CSS/JS architecture, rule engine, and dynamic city state visualizations." },
-    { member: "Member 2 (Full Name)", role: "Privacy & Legal Framework Researcher", tasks: "[Placeholder] Researched RA 10173, data retention rules, and privacy indicator justifications." },
-    { member: "Member 3 (Full Name)", role: "AI Ethics & Equity Analyst", tasks: "[Placeholder] Calibrated facial recognition & human oversight interaction rules with literature evidence." },
-    { member: "Member 4 (Full Name)", role: "Sustainability & Governance Lead", tasks: "[Placeholder] Documented energy/e-waste impacts, model limitations, and coordinated final video demo." }
+    { member: "Legaspi, Myla Jean C.", role: "Lead Developer & Interactive SVG Toy-City UI (example)", tasks: "[Placeholder] Built 4-page HTML/CSS/JS architecture, rule engine, and dynamic city state visualizations." },
+    { member: "Lim, Lyka Raquel C.", role: "Privacy & Legal Framework Researcher (example)", tasks: "[Placeholder] Researched RA 10173, data retention rules, and privacy indicator justifications." },
+    { member: "Gamata, Mark Christian R.", role: "AI Ethics & Equity Analyst (example)", tasks: "[Placeholder] Calibrated facial recognition & human oversight interaction rules with literature evidence." },
+    { member: "Flores, Eric Joseph", role: "Lead Developer & Interactive SVG Toy-City UI", tasks: "[Placeholder] Built 4-page HTML/CSS/JS architecture, rule engine, and dynamic city state visualizations." }
   ]
 };
