@@ -16,7 +16,7 @@ const MODEL_DATA = {
     scenarioTitle: "Scenario 05 · Smart City Surveillance",
     subtitle: "AI cameras across public spaces for public safety",
     disclaimer:
-      "HYPOTHETICAL PLACEHOLDER MODEL — Illustrates ethical trade-offs using placeholder rules. Does not predict real-world outcomes."
+      "HYPOTHETICAL MODEL — Illustrates ethical trade-offs using rule-based simulation. Does not predict real-world outcomes."
   },
 
   // 1. FIVE+ CONSEQUENCE INDICATORS (0–100 scale, starting at baseline 50)
@@ -63,150 +63,150 @@ const MODEL_DATA = {
     {
       id: "coverage",
       label: "1. Camera Coverage & Deployment Density",
-      description: "[Placeholder] Where and how densely AI-enabled CCTV units are installed across the city.",
+      description: "Where and how densely AI-enabled CCTV units are installed across the city.",
       defaultOption: "critical",
       options: [
         {
           value: "critical",
           label: "Critical Transit Hubs Only",
           effects: { safety: 5, privacy: 5, equity: 5, sustainability: 5 },
-          rationale: "[Placeholder] Targeted deployment limits mass tracking while protecting high-footfall areas."
+          rationale: "Cameras placed only at high-traffic transit points deliver safety benefits where pedestrian risk is highest, without monitoring ordinary daily movement. NPC Circular No. 2024-02 requires that CCTV deployment be proportionate to its declared purpose — targeted placement satisfies this directly. A smaller hardware footprint also keeps energy and e-waste impact low."
         },
         {
           value: "moderate",
           label: "Major Roads & Commercial Zones",
           effects: { safety: 15, privacy: -10, equity: -5, sustainability: -8 },
-          rationale: "[Placeholder] Expands visibility for traffic and street safety but increases routine bystander capture."
+          rationale: "Sumad-On et al. (2024) found that roadside camera enforcement in Quezon City measurably reduced traffic violations and reckless driving, supporting a meaningful safety gain at this coverage level. The trade-off is that cameras on busy commercial roads capture uninvolved bystanders routinely, raising profiling risk under NPC Circular No. 2024-02's proportionality rule. Wider hardware deployment also increases the 24/7 energy load."
         },
         {
           value: "everywhere",
           label: "Every Street Corner & Residential Alley",
           effects: { safety: 25, privacy: -25, equity: -15, sustainability: -18 },
-          rationale: "[Placeholder] Maximizes coverage but eliminates anonymity in public spaces and multiplies hardware energy demand."
+          rationale: "Saturating every alley and street corner maximizes incident coverage but effectively eliminates anonymity in public space. NPC Circular No. 2024-02 explicitly prohibits indiscriminate monitoring, and RA 10173 requires that data collection be limited to what is necessary — residential coverage far exceeds this. Zhou et al. (2024) warn that Philippine LGUs without strong governance frameworks risk deploying surveillance that outpaces their data protection capacity, while the energy burden of thousands of always-on nodes is severe."
         }
       ]
     },
     {
       id: "facial_rec",
       label: "2. Facial Recognition & Biometric Analytics",
-      description: "[Placeholder] Level of automated identity matching run on live video feeds.",
+      description: "Level of automated identity matching run on live video feeds.",
       defaultOption: "disabled",
       options: [
         {
           value: "disabled",
           label: "Disabled (Standard Video Only)",
           effects: { safety: 0, privacy: 10, equity: 10, governance: 5 },
-          rationale: "[Placeholder] Avoids biometric profiling and demographic false-positive errors."
+          rationale: "Without facial recognition, no biometric data is collected, so citizens can move through public space without being automatically identified. NPC Circular No. 2024-02 classifies biometric data as sensitive personal information requiring a stricter legal basis to process — disabling this feature avoids that obligation entirely. It also eliminates the demographic false-positive risk documented by NIST (Grother et al., 2019), where most tested algorithms misidentify certain racial groups at 10 to 100 times the rate of others."
         },
         {
           value: "watchlist",
           label: "Warrant Watchlist Matching Only",
           effects: { safety: 12, privacy: -10, equity: -8, governance: -5 },
-          rationale: "[Placeholder] Narrows biometric scanning to court-authorized suspects, though accuracy disparities remain."
+          rationale: "Limiting facial recognition to court-authorized suspect lists gives law enforcement a targeted identification tool while keeping scanning legally bounded under RA 10173's purpose-limitation principle. However, NIST (Grother et al., 2019) found that demographic accuracy gaps persist even in constrained watchlist applications — false match rates for underrepresented groups remain elevated regardless of list size. The ACM Code of Ethics (2018) requires that practitioners disclose residual harms like this before deployment."
         },
         {
           value: "live_tracking",
           label: "Live Real-Time Identification & Gait Tracking",
           effects: { safety: 20, privacy: -28, equity: -22, governance: -15 },
-          rationale: "[Placeholder] Continuous biometric identification creates pervasive surveillance and high risk of misidentification."
+          rationale: "Continuously identifying every person in camera view — including gait analysis — constitutes pervasive biometric surveillance with no opt-out mechanism. NPC Circular No. 2024-02 prohibits continuous individual tracking without a specific lawful basis, and NIST (Grother et al., 2019) found that live systems show the largest demographic misidentification gaps of any configuration. UNESCO (2021) recommends a moratorium on AI applications that cannot be operated without violating human rights, citing live mass biometric tracking as a primary example."
         }
       ]
     },
     {
       id: "retention",
       label: "3. Data Retention Period",
-      description: "[Placeholder] How long raw footage and metadata are stored before permanent erasure.",
+      description: "How long raw footage and metadata are stored before permanent erasure.",
       defaultOption: "short",
       options: [
         {
           value: "short",
           label: "72 Hours (Auto-Purge)",
           effects: { safety: -3, privacy: 10, governance: 8, sustainability: 8 },
-          rationale: "[Placeholder] Aligns with RA 10173 storage limitation and reduces cloud storage energy footprint."
+          rationale: "RA 10173 requires that personal data be kept only as long as necessary for its declared purpose, and NPC Circular No. 2024-02 requires CCTV operators to delete footage once it is no longer needed. Auto-purging after 72 hours directly satisfies both, and limits the damage of a potential data breach to a very narrow window of footage. Shorter storage also cuts cloud server energy and cooling demand."
         },
         {
           value: "medium",
           label: "30 Days Rolling Archive",
           effects: { safety: 8, privacy: -8, governance: 0, sustainability: -5 },
-          rationale: "[Placeholder] Supports delayed incident investigation while keeping a bounded retention window."
+          rationale: "A 30-day archive gives investigators a practical window to retrieve footage for incidents not reported immediately — a common operational need among Philippine LGUs noted in Zhou et al. (2024). NPC Circular No. 2024-02 permits extended retention only where a documented lawful basis exists and footage is properly secured. The trade-off is a larger pool of personal data at risk and a higher cloud storage energy footprint compared to short retention."
         },
         {
           value: "indefinite",
           label: "Indefinite Cloud Storage",
           effects: { safety: 10, privacy: -22, governance: -12, sustainability: -15 },
-          rationale: "[Placeholder] Enables cold-case searches but creates a permanent digital trail and major breach blast radius."
+          rationale: "Keeping footage indefinitely violates RA 10173's data minimization principle and NPC Circular No. 2024-02's retention rules, both of which prohibit storing personal data beyond its necessary period. It creates a permanent biometric and location record of people who were never suspected of any offense, enabling retrospective mass profiling. The ACM Code of Ethics (2018) identifies perpetual personal data accumulation as a category of harm, and the ongoing server capacity required compounds energy and e-waste costs continuously."
         }
       ]
     },
     {
       id: "oversight",
       label: "4. Human Oversight & Dispatch Protocol",
-      description: "[Placeholder] How AI alerts are verified before law enforcement intervention.",
+      description: "How AI alerts are verified before law enforcement intervention.",
       defaultOption: "human_review",
       options: [
         {
           value: "human_review",
           label: "Mandatory Two-Person Human Review",
           effects: { safety: -4, privacy: 5, equity: 12, governance: 18 },
-          rationale: "[Placeholder] Upholds UNESCO human-in-the-loop oversight and prevents unverified automated stops."
+          rationale: "UNESCO (2021) requires that AI systems affecting individual rights be subject to meaningful human oversight with a genuine ability to override automated decisions — two independent reviewers directly satisfies this. Dual review also acts as a safeguard against the demographic false-positive errors documented by NIST (Grother et al., 2019), since each reviewer can independently reject an erroneous match before any police action is taken. The small safety cost reflects the added time before dispatch."
         },
         {
           value: "spot_check",
           label: "Single Operator Spot-Checks",
           effects: { safety: 6, privacy: -4, equity: -5, governance: -4 },
-          rationale: "[Placeholder] Faster dispatch, but vulnerable to automation bias ('rubber-stamping' AI alerts)."
+          rationale: "A single reviewer improves dispatch speed but creates automation bias risk — the tendency to approve AI alerts without genuine scrutiny, often called 'rubber-stamping.' UNESCO (2021) warns that nominal oversight without real authority to override AI decisions does not meet the human-in-the-loop standard. Under high alert volumes, one operator is unlikely to exercise meaningful scrutiny on every alert, leaving demographic false positives more likely to pass through unchecked."
         },
         {
           value: "automated",
           label: "Fully Automated Police Dispatch",
           effects: { safety: 14, privacy: -12, equity: -18, governance: -25 },
-          rationale: "[Placeholder] Eliminates human delay but removes due process and accountability when errors occur."
+          rationale: "Removing human review entirely means every AI alert — including erroneous ones — triggers an immediate police response. NIST (Grother et al., 2019) documented that facial recognition false positive rates vary by orders of magnitude across demographic groups, so without a human check, those errors translate directly into disproportionate police stops. RA 10173 requires a right to human review for any automated decision with legal effects on individuals; fully automated dispatch bypasses this requirement entirely."
         }
       ]
     },
     {
       id: "sharing",
       label: "5. Data Sharing & Third-Party Access",
-      description: "[Placeholder] Who can access camera feeds and extracted analytics.",
+      description: "Who can access camera feeds and extracted analytics.",
       defaultOption: "police_only",
       options: [
         {
           value: "police_only",
           label: "Local Emergency Units (Warrant-Gated)",
           effects: { safety: 0, privacy: 8, governance: 10 },
-          rationale: "[Placeholder] Enforces purpose limitation and strict access control."
+          rationale: "Restricting access to local emergency units under a warrant requirement enforces RA 10173's purpose-limitation principle — data collected for public safety cannot be used for unrelated purposes. NPC Circular No. 2024-02 requires CCTV operators to log every access instance and specify who accessed what data and why. Judicial authorization for each access provides the strongest available procedural safeguard without reducing the cameras' deterrence or detection capability."
         },
         {
           value: "interagency",
           label: "Multi-Agency & National Databases",
           effects: { safety: 10, privacy: -14, equity: -8, governance: -8 },
-          rationale: "[Placeholder] Improves cross-jurisdiction coordination at the cost of broader profiling."
+          rationale: "Cross-agency sharing improves law enforcement coordination across jurisdictions — a governance benefit noted by Zhou et al. (2024) in the Philippine smart city context — but it substantially widens who has access to biometric and location data. RA 10173 requires a documented lawful basis for each disclosure; broad multi-agency sharing is difficult to audit comprehensively. It also amplifies existing database biases, since facial recognition feeds cross-referenced with national crime databases can over-represent marginalized communities already disproportionately represented in those records."
         },
         {
           value: "commercial",
           label: "Private Vendors & Commercial Analytics",
           effects: { safety: 5, privacy: -25, equity: -12, governance: -18 },
-          rationale: "[Placeholder] Monetizes or outsources urban data, introducing severe privacy and vendor-lock-in risks."
+          rationale: "Giving private vendors access to public surveillance data introduces profit-driven incentives misaligned with the public interest mandate under which footage was collected. RA 10173 prohibits using personal data beyond its original declared purpose; commercial analytics — including model training on citizen images and re-sale of derived insights — constitutes a clear violation. NIST (Grother et al., 2019) also found that commercial facial recognition systems exhibit the largest demographic accuracy gaps of all tested tools, compounding both equity and governance risks when municipal data leaves the public sector."
         }
       ]
     },
     {
       id: "power",
       label: "6. Camera & Edge-Server Power Source",
-      description: "[Placeholder] Energy infrastructure powering street nodes and AI processing clusters.",
+      description: "Energy infrastructure powering street nodes and AI processing clusters.",
       defaultOption: "solar",
       options: [
         {
           value: "solar",
           label: "Solar Microgrids + Low-Power Edge AI",
           effects: { safety: -2, sustainability: 18 },
-          rationale: "[Placeholder] Cuts carbon emissions from continuous video analytics, with slight weather-related downtime risk."
+          rationale: "Processing video on low-power edge chips rather than streaming everything to cloud GPU clusters cuts both carbon emissions and data transmission energy significantly. Research on hyperscale data centers (Nature Sustainability, 2025) found that grid-connected AI infrastructure runs at a carbon intensity roughly 48% above the national grid average because AI workloads demand uninterrupted power. The small safety cost reflects potential downtime during low-sunlight periods when solar microgrids cannot sustain full inference capacity."
         },
         {
           value: "grid",
           label: "24/7 Standard Fossil-Heavy Grid + Cloud GPU",
           effects: { safety: 3, sustainability: -18 },
-          rationale: "[Placeholder] Guarantees uninterrupted high-compute inference at a high carbon and electricity cost."
+          rationale: "Grid-connected cloud GPU inference guarantees maximum uptime and compute power, but at a severe and continuous environmental cost. Research on AI server infrastructure (arxiv.org, 2025) projects an additional 24–44 million metric tons of CO₂-equivalent emissions annually by 2030 from AI workloads alone. In the Philippines, where the national grid remains coal-heavy, running city-wide surveillance on grid power compounds this carbon burden continuously."
         }
       ]
     }
@@ -222,8 +222,8 @@ const MODEL_DATA = {
       effects: { equity: -15, governance: -12 },
       concept: "AI Ethics (Algorithmic Bias & Human Oversight) + Justice & Fairness",
       justification:
-        "[Placeholder] When live facial recognition—which exhibits higher false-positive rates on underrepresented groups—is paired with automated dispatch without human verification, algorithmic errors translate directly into wrongful street stops.",
-      assumption: "Assumes automated alerts trigger immediate patrol action without secondary ID checks."
+        "When live facial recognition is paired with fully automated dispatch, every demographic false positive documented by NIST (Grother et al., 2019) — where some algorithms misidentify certain groups at 10 to 100 times the rate of others — triggers an immediate police stop with no human check to catch the error. UNESCO (2021) explicitly flags this configuration as one that should not be deployed because it removes meaningful human oversight from decisions affecting individual rights. When errors do occur, the absence of any human decision point makes accountability and redress structurally impossible.",
+      assumption: "Assumes automated alerts trigger immediate patrol action without secondary identity checks, and that the deployed system has not been validated on a demographically representative Philippine dataset."
     },
     {
       id: "int_retention_sharing",
@@ -233,8 +233,8 @@ const MODEL_DATA = {
       effects: { privacy: -16, governance: -10 },
       concept: "Privacy & RA 10173 (Storage & Purpose Limitation) + Cybersecurity (CIA Triad)",
       justification:
-        "[Placeholder] Retaining biometric/location logs indefinitely while exposing APIs to external vendors multiplies the breach blast radius and enables secondary profiling beyond the original public-safety purpose.",
-      assumption: "Assumes external partners retain cached copies or metadata beyond municipal control."
+        "Keeping footage indefinitely while giving commercial vendors access compounds two separate RA 10173 violations — storing data beyond necessity and using it beyond its original purpose — into one configuration that maximizes both breach risk and secondary profiling. NPC Circular No. 2024-02 requires strict controls on vendor access, but commercial arrangements typically involve model training on citizen images and re-sale of derived insights well beyond municipal control. Once data leaves municipal custody under indefinite retention terms, individuals have no practical way to request deletion or correction.",
+      assumption: "Assumes commercial vendors retain processed metadata or model weights derived from footage even if raw video access is later revoked, consistent with standard commercial AI data-use practices."
     },
     {
       id: "int_coverage_power",
@@ -244,8 +244,8 @@ const MODEL_DATA = {
       effects: { sustainability: -14 },
       concept: "Computing & Sustainability (Energy & E-Waste Footprint)",
       justification:
-        "[Placeholder] Operating thousands of high-definition cameras in every alley on non-renewable grid power creates a compounding 24/7 compute and cooling load.",
-      assumption: "Assumes continuous video streaming rather than motion-triggered sleep states."
+        "Thousands of always-on camera nodes streaming continuously to cloud GPU clusters create a compounding compute, transmission, and cooling load that standard grid power cannot sustain cleanly. Research on hyperscale data centers (Nature Sustainability, 2025) found that AI infrastructure runs at a carbon intensity roughly 48% above the national grid average because AI workloads demand uninterrupted power. In the Philippines, where the grid is coal-heavy, this combination locks in a persistent and growing carbon burden for as long as the system operates.",
+      assumption: "Assumes continuous video streaming to cloud servers rather than motion-triggered or scheduled edge-inference sleep cycles, and that the Philippine grid carbon intensity reflects the current coal-dependent generation mix."
     },
     {
       id: "int_watchlist_oversight",
@@ -255,16 +255,21 @@ const MODEL_DATA = {
       effects: { governance: 10, equity: 6 },
       concept: "Deontology (Duty of Due Process) + Responsible Innovation",
       justification:
-        "[Placeholder] Combining bounded watchlist matching with dual human verification mitigates false-positive harms while preserving targeted investigative utility.",
-      assumption: "Assumes human reviewers are trained to resist automation bias and have authority to reject alerts."
+        "Warrant-bounded watchlist matching limits facial recognition to individuals with a judicial basis, while dual human review ensures each AI-generated match is independently verified before any police action. This combination directly addresses the residual demographic accuracy gaps NIST (Grother et al., 2019) found persist even in constrained watchlist applications, by giving two reviewers the authority to reject erroneous matches. UNESCO (2021) and the ACM Code of Ethics (2018) both recognize layered human oversight as the appropriate safeguard for AI systems that carry misidentification risk.",
+      assumption: "Assumes human reviewers have received training in algorithmic bias and automation bias, hold genuine authority to reject AI alerts, and are not under dispatch-speed performance pressure that would incentivize rubber-stamping."
     }
   ],
 
   // 4. MODEL-WIDE ASSUMPTIONS & LIMITATIONS (Rendered on Page 3)
   assumptions: [
-    "Placeholder Calibration: Indicator weights (-28 to +25) are normalized hypothetical approximations illustrating direction and relative magnitude of ethical trade-offs—not empirical crime statistics.",
-    "Linear & Pairwise Simplification: Real urban surveillance outcomes depend on local policing culture, judicial independence, and community trust, which cannot be fully captured by additive point rules.",
-    "Stakeholder Scope: Focuses on municipal residents, marginalized commuters, law enforcement, and city administrators; future iterations can expand perspectives from informal street vendors and tourists."
+    "Weight Calibration: The indicator weights used in this model (ranging from −28 to +25) are calibrated to reflect the relative direction and severity of ethical trade-offs as supported by the cited literature, not to predict precise real-world crime rates or energy figures. Weights are tiered by impact severity: minor effects (±3 to ±8) represent marginal shifts in a single dimension; moderate effects (±10 to ±15) represent meaningful but bounded harms or benefits; severe effects (±16 to ±28) represent rights-level or structural impacts documented in multiple sources.",
+    "Linear & Additive Simplification: This model applies each rule's effect as a fixed point-shift and sums all active rules linearly. In reality, ethical and social outcomes are non-linear — a small increase in camera density in an already-saturated neighborhood may produce diminishing safety returns while disproportionately compounding harm. The additive model is a deliberate simplification to make the logic transparent and auditable, as required by the IS 201 project brief.",
+    "Philippine Context Assumption: All legal references (RA 10173, NPC Circular No. 2024-02) and contextual sources (Zhou et al., 2024; Sumad-On et al., 2024) are grounded in the Philippine regulatory and urban environment. Rule weights may not transfer directly to jurisdictions with different legal frameworks, policing cultures, or grid carbon intensities.",
+    "Facial Recognition Bias Data Source: The demographic false-positive rate disparities cited in this model are drawn from NIST's Face Recognition Vendor Test (Grother et al., 2019), which tested commercially available algorithms on U.S. and international government datasets. These findings may not perfectly represent the performance of systems deployed in Philippine urban contexts, where training data demographics may differ.",
+    "Static Snapshot Limitation: The model captures a single policy configuration at a point in time. It does not model how attitudes, technologies, or regulatory environments change over time — for example, it does not account for how continuous surveillance may progressively chill public behavior even before formal rights violations occur.",
+    "Stakeholder Scope: This model focuses on four primary stakeholder groups: everyday commuters and residents, marginalized and heavily policed communities, local law enforcement and dispatchers, and city administrators. Perspectives of informal street vendors, tourists, undocumented individuals, and civil society organizations are not explicitly represented and may face additional or different trade-offs.",
+    "Pairwise Interaction Limit: The model includes four pairwise variable interactions. Real-world policy combinations involve higher-order interactions among three or more variables simultaneously. For example, the combination of live facial recognition, automated dispatch, and commercial data sharing would likely compound harms beyond what any two-variable interaction captures individually.",
+    "This simulator illustrates ethical trade-offs for educational purposes. It does not predict actual crime rates, energy consumption figures, or enforcement outcomes in any real Philippine city."
   ],
 
   // 5. PLACEHOLDER REFERENCES & TEAM CONTRIBUTIONS (Rendered on Page 4)
@@ -290,8 +295,12 @@ const MODEL_DATA = {
       note: "World Bank report on smart city adoption across Philippine LGUs, co-produced with DILG-DRIVEN. Supports context for camera deployment density and governance indicator calibration."
     },
     {
-      citation: "[Add Groupmate's Empirical Study on Facial Recognition / Smart City Surveillance Here]",
-      note: "[Placeholder] Empirical evidence supporting algorithmic bias and deterrence trade-offs."
+      citation: "Grother, P., Ngan, M., & Hanaoka, K. (2019). Face Recognition Vendor Test (FRVT) Part 3: Demographic Effects (NIST Interagency Report 8280). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8280",
+      note: "Foundational empirical study evaluating 189 facial recognition algorithms from 99 developers. Documents demographic false positive rate disparities of 10 to 100 times across racial groups, directly supporting the equity weights in the facial recognition and human oversight decision variables."
+    },
+    {
+      citation: "Sumad-On, D. T., Cawi, R. D., & Donato, L. M. (2024). The effectiveness of No-Contact Apprehension Policy for traffic violators. Pakistan Journal of Life and Social Sciences, 22(2), 11494–11513. https://doi.org/10.57239/PJLSS-2024-22.2.00868",
+      note: "Philippine-based empirical study on camera-enforced traffic policy in Quezon City. Supports the public safety effects of moderate camera coverage while identifying data privacy protection and CCTV replacement challenges as key implementation concerns."
     }
   ],
 
@@ -309,9 +318,10 @@ const MODEL_DATA = {
   ],
 
   contributions: [
-    { member: "Legaspi, Myla Jean C.", role: "Lead Developer & Interactive SVG Toy-City UI (example)", tasks: "[Placeholder] Built 4-page HTML/CSS/JS architecture, rule engine, and dynamic city state visualizations." },
-    { member: "Lim, Lyka Raquel C.", role: "Privacy & Legal Framework Researcher (example)", tasks: "[Placeholder] Researched RA 10173, data retention rules, and privacy indicator justifications." },
-    { member: "Gamata, Mark Christian R.", role: "AI Ethics & Equity Analyst (example)", tasks: "[Placeholder] Calibrated facial recognition & human oversight interaction rules with literature evidence." },
-    { member: "Flores, Eric Joseph", role: "Lead Developer & Interactive SVG Toy-City UI", tasks: "[Placeholder] Built 4-page HTML/CSS/JS architecture, rule engine, and dynamic city state visualizations." }
+    { member: "Ansay, Roman Jose D.", role: "Researcher & Demo Script Developer", tasks: "Conducted research supporting the ethical framework and model rules; developed the skeletal script for the group's demo presentation." },
+    { member: "Flores, Eric Joseph P.", role: "Lead Developer", tasks: "Built the entire initial codebase — 4-page HTML/CSS/JS architecture, rule engine, dynamic consequence dashboard, and interactive SVG toy-city visualization. Established the project structure and all core mechanics before collaborative development began." },
+    { member: "Gamata, Mark Christian R.", role: "[Placeholder]", tasks: "[Placeholder]" },
+    { member: "Legaspi, Myla Jean C.", role: "[Placeholder]", tasks: "[Placeholder]" },
+    { member: "Lim, Lyka Raquel C.", role: "Developer, Researcher & Documentation", tasks: "Assisted in developing and enhancing project features; conducted research on ethical frameworks, Philippine data privacy law, and AI surveillance literature; updated and maintained the project README; and ensured rule justifications were grounded in credible sources." }
   ]
 };
