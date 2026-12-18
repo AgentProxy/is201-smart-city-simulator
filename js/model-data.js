@@ -306,7 +306,7 @@ const MODEL_DATA = {
 
   aiDeclaration: [
     {
-      tool: "Generative AI Assistant (Gemini)",
+      tool: "Google Gemini",
       tasks: "Generated initial HTML/CSS/JS boilerplate structure, placeholder rule engine, and interactive SVG toy-city layout.",
       verification: "All code, rule logic, and ethical justifications were reviewed, edited, and verified by Group Null & Void against IS 201 course readings."
     },
@@ -314,6 +314,11 @@ const MODEL_DATA = {
       tool: "Amazon Q Developer",
       tasks: "Assisted in developing and refining project features, including UI components, simulator logic, and code structure improvements.",
       verification: "All AI-generated code was read, understood, and manually reviewed by the group members before being committed to the shared repository."
+    },
+    {
+      tool: "DeepSeek",
+      tasks: "Assisted with UI refinements and refactoring.",
+      verification: "All suggested changes were reviewed, tested, and approved by Group Null & Void before committing."
     }
   ],
 
