@@ -271,15 +271,23 @@ const MODEL_DATA = {
   references: [
     {
       citation: "Republic of the Philippines. (2012). Republic Act No. 10173: Data Privacy Act of 2012. Official Gazette.",
-      note: "[Placeholder] Legal basis for data minimization, proportionality, and storage limitation."
+      note: "Legal basis for data minimization, proportionality, and storage limitation across all decision variables."
     },
     {
       citation: "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence.",
-      note: "[Placeholder] Basis for human oversight, fairness, transparency, and sustainability indicators."
+      note: "Basis for human oversight, fairness, transparency, and sustainability indicators."
     },
     {
       citation: "ACM. (2018). ACM Code of Ethics and Professional Conduct.",
-      note: "[Placeholder] Professional duty to avoid harm, respect privacy, and prioritize public well-being."
+      note: "Professional duty to avoid harm, respect privacy, and prioritize public well-being."
+    },
+    {
+      citation: "National Privacy Commission. (2024, August 9). NPC Circular No. 2024-02: Closed-Circuit Television (CCTV) Systems. Republic of the Philippines. https://privacy.gov.ph/wp-content/uploads/2024/08/NPC-Circular-No.-2024-02-CCTV-Systems.pdf",
+      note: "Current official Philippine regulatory circular governing CCTV use in public and semi-public spaces. Directly supports data retention period rules, purpose limitation, and the privacy indicator weights."
+    },
+    {
+      citation: "Zhou, Y., Antos, S. E., Varona-Soriano, B., & Dakis, K. J. (2024). From Vision to Reality: Mapping the Landscape of Smart Cities in the Philippines. World Bank Group. https://documents1.worldbank.org/curated/en/099090824223028524/pdf/P502877-4f1a9430-ba05-4050-9800-5c2cfaad98e0.pdf",
+      note: "World Bank report on smart city adoption across Philippine LGUs, co-produced with DILG-DRIVEN. Supports context for camera deployment density and governance indicator calibration."
     },
     {
       citation: "[Add Groupmate's Empirical Study on Facial Recognition / Smart City Surveillance Here]",
