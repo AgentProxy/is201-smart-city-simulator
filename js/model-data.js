@@ -320,7 +320,7 @@ const MODEL_DATA = {
   contributions: [
     { member: "Ansay, Roman Jose D.", role: "Researcher & Demo Script Developer", tasks: "Conducted research supporting the ethical framework and model rules; developed the skeletal script for the group's demo presentation." },
     { member: "Flores, Eric Joseph P.", role: "Lead Developer", tasks: "Built the entire initial codebase — 4-page HTML/CSS/JS architecture, rule engine, dynamic consequence dashboard, and interactive SVG toy-city visualization. Established the project structure and all core mechanics before collaborative development began." },
-    { member: "Gamata, Mark Christian R.", role: "[Placeholder]", tasks: "[Placeholder]" },
+    { member: "Gamata, Mark Christian R.", role: "Researcher, Presenter & Video Editor ", tasks: "Conducted supporting research to strengthen the project's content; handled editing, and assembly of the group's video presentation to ensure a cohesive and polished output; participated as a presenter covering assigned sections of the demo." },
     { member: "Legaspi, Myla Jean C.", role: "[Placeholder]", tasks: "[Placeholder]" },
     { member: "Lim, Lyka Raquel C.", role: "Developer, Researcher & Documentation", tasks: "Assisted in developing and enhancing project features; conducted research on ethical frameworks, Philippine data privacy law, and AI surveillance literature; updated and maintained the project README; and ensured rule justifications were grounded in credible sources." }
   ]
