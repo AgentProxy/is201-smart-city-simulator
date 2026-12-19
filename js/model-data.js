@@ -19,7 +19,7 @@ const MODEL_DATA = {
       "HYPOTHETICAL MODEL — Illustrates ethical trade-offs using rule-based simulation. Does not predict real-world outcomes."
   },
 
-  // 1. FIVE+ CONSEQUENCE INDICATORS (0–100 scale, starting at baseline 50)
+  // 1. FIVE+ CONSEQUENCE INDICATORS (0–100 scale, baselines: 45, 75, 70, 65, 70)
   indicators: [
     {
       id: "safety",
