@@ -28,7 +28,7 @@ The simulator has **6 policy decisions** you can toggle, such as:
 - How long video footage is stored
 - Whether police dispatch is automated or requires human review
 
-Each decision affects **5 ethical indicators** scored from 0 to 100:
+Each decision shifts one or more of the **5 ethical indicators**, each scored from 0 to 100:
 - Public Safety & Response Efficiency
 - Citizen Privacy & Autonomy
 - Equity & Non-Discrimination
