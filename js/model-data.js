@@ -212,7 +212,7 @@ const MODEL_DATA = {
     }
   ],
 
-  // 3. FOUR+ VARIABLE INTERACTIONS (Unique pairs where combined choices compound/mitigate)
+  // 3. FOUR+ VARIABLE INTERACTIONS (4 unique pairs)
   interactions: [
     {
       id: "int_bias_automation",
@@ -257,6 +257,17 @@ const MODEL_DATA = {
       justification:
         "Warrant-bounded watchlist matching limits facial recognition to individuals with a judicial basis, while dual human review ensures each AI-generated match is independently verified before any police action. This combination directly addresses the residual demographic accuracy gaps NIST (Grother et al., 2019) found persist even in constrained watchlist applications, by giving two reviewers the authority to reject erroneous matches. UNESCO (2021) and the ACM Code of Ethics (2018) both recognize layered human oversight as the appropriate safeguard for AI systems that carry misidentification risk.",
       assumption: "Assumes human reviewers have received training in algorithmic bias and automation bias, hold genuine authority to reject AI alerts, and are not under dispatch-speed performance pressure that would incentivize rubber-stamping."
+    },
+    {
+      id: "int_coverage_facial",
+      pair: ["coverage", "facial_rec"],
+      condition: (state) => state.coverage === "everywhere" && state.facial_rec === "live_tracking",
+      label: "City-Wide Coverage × Live Facial Recognition",
+      effects: { privacy: -14, equity: -10 },
+      concept: "AI Ethics (Mass Surveillance) + Privacy & Digital Rights (RA 10173 & NPC Circular 2024-02)",
+      justification:
+        "Deploying live facial recognition across every street corner and residential alley creates a city-wide biometric dragnet — every person in public space is continuously identified, not just those in high-risk areas. NPC Circular No. 2024-02 prohibits indiscriminate monitoring, and RA 10173 requires that biometric data collection be proportionate to its declared purpose; this combination far exceeds both. NIST (Grother et al., 2019) found that demographic misidentification rates are highest in live identification systems, so expanding that system to maximum coverage multiplies the number of people exposed to false-positive risk across the entire city.",
+      assumption: "Assumes live identification runs on all camera feeds simultaneously, not selectively on flagged zones, and that no geographic or time-based restrictions limit where facial recognition is active."
     }
   ],
 
