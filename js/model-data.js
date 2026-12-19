@@ -312,7 +312,9 @@ const MODEL_DATA = {
     {
       citation: "Shi, Y., et al. (2025). The Environmental Impact of AI Servers and Sustainable Solutions. arXiv:2601.06063. https://arxiv.org/abs/2601.06063",
       note: "Projects U.S. AI server infrastructure could add 24–44 million metric tons of CO₂-equivalent annually by 2030. Supports the sustainability penalty for 24/7 fossil-grid-powered cloud inference in city-wide surveillance systems."
-    }
+    },
+    {
+      citation: "Grother, P., Ngan, M., & Hanaoka, K. (2019). Face Recognition Vendor Test (FVRT) Part 3: Demographic Effects. National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8280",
       note: "Foundational empirical study evaluating 189 facial recognition algorithms from 99 developers. Documents demographic false positive rate disparities of 10 to 100 times across racial groups, directly supporting the equity weights in the facial recognition and human oversight decision variables."
     },
     {
