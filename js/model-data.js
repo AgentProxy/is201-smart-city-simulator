@@ -200,13 +200,13 @@ const MODEL_DATA = {
           value: "solar",
           label: "Solar Microgrids + Low-Power Edge AI",
           effects: { safety: -2, sustainability: 18 },
-          rationale: "Processing video on low-power edge chips rather than streaming everything to cloud GPU clusters cuts both carbon emissions and data transmission energy significantly. Research on hyperscale data centers (Nature Sustainability, 2025) found that grid-connected AI infrastructure runs at a carbon intensity roughly 48% above the national grid average because AI workloads demand uninterrupted power. The small safety cost reflects potential downtime during low-sunlight periods when solar microgrids cannot sustain full inference capacity."
+          rationale: "Processing video on low-power edge chips rather than streaming everything to cloud GPU clusters cuts both carbon emissions and data transmission energy significantly. Kasner et al. (2025) found in a study of 403 U.S. hyperscale data centers that AI infrastructure draws power more carbon-intensively than the broader grid because AI workloads demand uninterrupted power regardless of grid conditions — a pattern applicable to any grid heavily reliant on fossil fuels, including the Philippines. The small safety cost reflects potential downtime during low-sunlight periods when solar microgrids cannot sustain full inference capacity."
         },
         {
           value: "grid",
           label: "24/7 Standard Fossil-Heavy Grid + Cloud GPU",
           effects: { safety: 3, sustainability: -18 },
-          rationale: "Grid-connected cloud GPU inference guarantees maximum uptime and compute power, but at a severe and continuous environmental cost. Research on AI server infrastructure (arxiv.org, 2025) projects an additional 24–44 million metric tons of CO₂-equivalent emissions annually by 2030 from AI workloads alone. In the Philippines, where the national grid remains coal-heavy, running city-wide surveillance on grid power compounds this carbon burden continuously."
+          rationale: "Grid-connected cloud GPU inference guarantees maximum uptime and compute power, but at a severe and continuous environmental cost. A preprint on AI server environmental impact (Shi et al., arxiv:2601.06063, 2025) projects that U.S. AI server infrastructure could add 24–44 million metric tons of CO₂-equivalent emissions annually by 2030 — a scale of impact driven by the same always-on inference workload pattern that city-wide surveillance systems would impose. In the Philippines, where the national grid remains coal-heavy, running surveillance infrastructure on grid power compounds this carbon burden continuously."
         }
       ]
     }
@@ -244,7 +244,7 @@ const MODEL_DATA = {
       effects: { sustainability: -14 },
       concept: "Computing & Sustainability (Energy & E-Waste Footprint)",
       justification:
-        "Thousands of always-on camera nodes streaming continuously to cloud GPU clusters create a compounding compute, transmission, and cooling load that standard grid power cannot sustain cleanly. Research on hyperscale data centers (Nature Sustainability, 2025) found that AI infrastructure runs at a carbon intensity roughly 48% above the national grid average because AI workloads demand uninterrupted power. In the Philippines, where the grid is coal-heavy, this combination locks in a persistent and growing carbon burden for as long as the system operates.",
+        "Thousands of always-on camera nodes streaming continuously to cloud GPU clusters create a compounding compute, transmission, and cooling load that standard grid power cannot sustain cleanly. Kasner et al. (2025, arxiv:2606.05420) found that U.S. hyperscale AI infrastructure operates more carbon-intensively than the broader grid because AI workloads demand uninterrupted power — the same dynamic applies to any fossil-dependent grid, including the Philippines. In the Philippines, where the grid is coal-heavy, this combination locks in a persistent and growing carbon burden for as long as the system operates.",
       assumption: "Assumes continuous video streaming to cloud servers rather than motion-triggered or scheduled edge-inference sleep cycles, and that the Philippine grid carbon intensity reflects the current coal-dependent generation mix."
     },
     {
@@ -306,7 +306,13 @@ const MODEL_DATA = {
       note: "World Bank report on smart city adoption across Philippine LGUs, co-produced with DILG-DRIVEN. Supports context for camera deployment density and governance indicator calibration."
     },
     {
-      citation: "Grother, P., Ngan, M., & Hanaoka, K. (2019). Face Recognition Vendor Test (FRVT) Part 3: Demographic Effects (NIST Interagency Report 8280). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8280",
+      citation: "Kasner, E., et al. (2025). Assessing the Carbon Emissions and Energy Consumption of U.S. Hyperscale Data Centers. arXiv:2606.05420. Published in Nature Sustainability. https://arxiv.org/abs/2606.05420",
+      note: "First facility-level study of 403 U.S. hyperscale data centers. Finds AI infrastructure draws power more carbon-intensively than the broader grid due to uninterrupted workload demands. Supports the sustainability weights for grid-dependent camera infrastructure."
+    },
+    {
+      citation: "Shi, Y., et al. (2025). The Environmental Impact of AI Servers and Sustainable Solutions. arXiv:2601.06063. https://arxiv.org/abs/2601.06063",
+      note: "Projects U.S. AI server infrastructure could add 24–44 million metric tons of CO₂-equivalent annually by 2030. Supports the sustainability penalty for 24/7 fossil-grid-powered cloud inference in city-wide surveillance systems."
+    }
       note: "Foundational empirical study evaluating 189 facial recognition algorithms from 99 developers. Documents demographic false positive rate disparities of 10 to 100 times across racial groups, directly supporting the equity weights in the facial recognition and human oversight decision variables."
     },
     {
