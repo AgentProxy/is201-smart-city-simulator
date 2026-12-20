@@ -191,7 +191,7 @@
     // Layer 3: Toy police cruisers spawn when oversight is spot_check or automated
     toggleLayer("layer-police-cars", state.oversight !== "human_review");
 
-    // Layer 4: Cloud data tower & vendor links appear on indefinite storage or commercial sharing
+    // Layer 4: Cloud data tower & vendor links appear on indefinite storage or any non-warrant-gated sharing (multi-agency or commercial)
     toggleLayer("layer-data-tower", state.retention === "indefinite" || state.sharing !== "police_only");
 
     // Layer 5: Solar panels vs Grid smog clouds

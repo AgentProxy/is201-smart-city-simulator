@@ -55,6 +55,6 @@ Everything is rule-based and transparent. There is no hidden algorithm or AI gen
 ## Technical Notes (for anyone who wants to run or view the code)
 
 - Built with plain HTML, CSS, and JavaScript — no frameworks, no installation required
-- Open any `.html` file directly in a browser, or visit the GitHub Pages link
+- Open any `.html` file directly in a browser, or visit the GitHub Pages site: https://agentproxy.github.io/is201-smart-city-simulator/
 - All simulation logic lives in `js/model-data.js` (the rules and data) and `js/engine.js` (the calculator and renderer)
-- Hosted on GitHub Pages from this public repository
+- Hosted on GitHub Pages from this public repository: https://github.com/AgentProxy/is201-smart-city-simulator

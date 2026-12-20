@@ -1,12 +1,8 @@
 /**
  * ============================================================================
- * MODEL CONFIGURATION & PLACEHOLDER DATA — GROUP NULL & VOID
+ * MODEL CONFIGURATION & RULE DATA — GROUP NULL & VOID
  * Scenario 05: Smart City Surveillance (IS 201 Final Project)
  *
- * HOW YOUR GROUPMATES CAN EDIT THIS FILE:
- * 1. Update `decisions` with finalized policy variables, options, and base impacts.
- * 2. Update `interactions` (minimum 4 unique pairs) with conditional rules & reasoning.
- * 3. Update `assumptions` and `references` — Page 3 and Page 4 render automatically!
  * ============================================================================
  */
 
@@ -283,7 +279,7 @@ const MODEL_DATA = {
     "This simulator illustrates ethical trade-offs for educational purposes. It does not predict actual crime rates, energy consumption figures, or enforcement outcomes in any real Philippine city."
   ],
 
-  // 5. PLACEHOLDER REFERENCES & TEAM CONTRIBUTIONS (Rendered on Page 4)
+  // 5. REFERENCES, AI USE DECLARATION & TEAM CONTRIBUTIONS (Rendered on Page 4)
   references: [
     {
       citation: "Republic of the Philippines. (2012). Republic Act No. 10173: Data Privacy Act of 2012. Official Gazette.",
@@ -343,9 +339,9 @@ const MODEL_DATA = {
 
   contributions: [
     { member: "Ansay, Roman Jose D.", role: "Researcher & Demo Script Developer", tasks: "Conducted research supporting the ethical framework and model rules; developed the skeletal script for the group's demo presentation." },
-    { member: "Flores, Eric Joseph P.", role: "Lead Developer", tasks: "Built the entire initial codebase — 4-page HTML/CSS/JS architecture, rule engine, dynamic consequence dashboard, and interactive SVG toy-city visualization. Established the project structure and all core mechanics before collaborative development began." },
-    { member: "Gamata, Mark Christian R.", role: "Researcher, Presenter & Video Editor ", tasks: "Conducted supporting research to strengthen the project's content; handled editing, and assembly of the group's video presentation to ensure a cohesive and polished output; participated as a presenter covering assigned sections of the demo." },
-    { member: "Legaspi, Myla Jean C.", role: "Researcher, Documentation & Presentation", tasks: "Conducted in-depth supporting research to strengthen the project's content and overall quality. This involved reviewing academic articles, reports, and other reliable sources to collect relevant facts, examples, and data. " },
-    { member: "Lim, Lyka Raquel C.", role: "Developer, Researcher & Documentation", tasks: "Assisted in developing and enhancing project features; conducted research on ethical frameworks, Philippine data privacy law, and AI surveillance literature; updated and maintained the project README; and ensured rule justifications were grounded in credible sources." }
+    { member: "Flores, Eric Joseph P.", role: "Lead Developer, Initial Codebase & City Visualization", tasks: "Built the entire initial codebase — 4-page HTML/CSS/JS architecture, rule engine, dynamic consequence dashboard, and interactive SVG toy-city visualization. Established the project structure and all core mechanics before collaborative development began." },
+    { member: "Gamata, Mark Christian R.", role: "Researcher, Presenter & Video Editor", tasks: "Conducted supporting research to strengthen the project's content; handled editing and assembly of the group's video presentation to ensure a cohesive and polished output; participated as a presenter covering assigned sections of the demo." },
+    { member: "Legaspi, Myla Jean C.", role: "Researcher, Documentation & Presentation", tasks: "Conducted in-depth supporting research to strengthen the project's content and overall quality. This involved reviewing academic articles, reports, and other reliable sources to collect relevant facts, examples, and data." },
+    { member: "Lim, Lyka Raquel C.", role: "Developer, Researcher, Feature Enhancement & Documentation", tasks: "Assisted in developing and enhancing project features; conducted research on ethical frameworks, Philippine data privacy law, and AI surveillance literature; updated and maintained the project README; and ensured rule justifications were grounded in credible sources." }
   ]
 };
